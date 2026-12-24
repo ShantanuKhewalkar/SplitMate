@@ -1,0 +1,6 @@
+{
+  "name": "SplitMate",
+  "description": "An offline-first bill splitter with equal, random, and lucky draw modes, exact cent reconciliation, saved groups, split history, and print-ready receipts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

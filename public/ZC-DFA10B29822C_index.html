@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SplitMate — Smart Offline Bill Splitter</title>
+  <meta name="description" content="SplitMate splits group bills fairly offline with equal, random, and lucky draw modes, exact cent reconciliation, saved groups, split history, and print-ready receipts." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e54d2e'/%3E%3Cpath d='M9 11h14M9 16h9M9 21h14' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='16' r='2.4' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="ZC-DFA10B29822C_style.css" />
+  <script src="ZC-DFA10B29822C_script.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to calculator</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#split" class="brand-mark" aria-label="SplitMate Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 7h14" />
+            <path d="M5 12h8" />
+            <path d="M5 17h14" />
+            <circle cx="17.5" cy="12" r="2" fill="#ffffff" stroke="none" />
+          </svg>
+        </span>
+        <span>SplitMate</span>
+      </a>
+
+      <nav class="primary-nav" role="tablist" aria-label="SplitMate Sections">
+        <button id="tab-split" class="nav-tab" role="tab" type="button" data-tab="split" aria-selected="true" aria-controls="panel-split">Split</button>
+        <button id="tab-groups" class="nav-tab" role="tab" type="button" data-tab="groups" aria-selected="false" aria-controls="panel-groups" tabindex="-1">Groups</button>
+        <button id="tab-history" class="nav-tab" role="tab" type="button" data-tab="history" aria-selected="false" aria-controls="panel-history" tabindex="-1">History</button>
+      </nav>
+
+      <button id="header-print-btn" class="header-cta" type="button">Print Receipt</button>
+    </div>
+  </header>
+
+  <section class="hero-band" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="hero-kicker">Exact cent reconciliation · Works offline</p>
+        <h1 id="hero-title" class="hero-title">Split every shared bill cleanly, to the last cent.</h1>
+        <p class="hero-subtitle">Enter the occasion, choose Equal, Random, or Lucky Draw, and keep reusable groups and past splits saved right on your device.</p>
+      </div>
+
+      <div class="hero-currency">
+        <label for="currency-select">Currency</label>
+        <select id="currency-select" class="select" aria-label="Select currency">
+          <option value="USD">USD ($) — US Dollar</option>
+          <option value="INR">INR (₹) — Indian Rupee</option>
+          <option value="EUR">EUR (€) — Euro</option>
+          <option value="GBP">GBP (£) — British Pound</option>
+          <option value="JPY">JPY (¥) — Japanese Yen</option>
+          <option value="CAD">CAD (C$) — Canadian Dollar</option>
+          <option value="AUD">AUD (A$) — Australian Dollar</option>
+          <option value="SGD">SGD (S$) — Singapore Dollar</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-bleed" aria-label="Split modes and helpful tips">
+    <div class="marquee-ribbon">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item marquee-mode">Equal Split <span class="marquee-sep" aria-hidden="true">✦</span> Reconciles $100 ÷ 3 as $33.34, $33.33, $33.33</span>
+          <span class="marquee-item">Tip smart <span class="marquee-sep" aria-hidden="true">✦</span> Calculate tip on pre-tax subtotal for fairness</span>
+          <span class="marquee-item marquee-mode">Random Split <span class="marquee-sep" aria-hidden="true">✦</span> Playful weighted shares that always sum to total</span>
+          <span class="marquee-item">Reusable Groups <span class="marquee-sep" aria-hidden="true">✦</span> Save Friends, Family, or Custom crews once</span>
+          <span class="marquee-item marquee-mode">Lucky Draw <span class="marquee-sep" aria-hidden="true">✦</span> One random pick covers the check</span>
+          <span class="marquee-item">Print Ready <span class="marquee-sep" aria-hidden="true">✦</span> Clean itemized receipt with thank-you note</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item marquee-mode">Equal Split <span class="marquee-sep">✦</span> Reconciles $100 ÷ 3 as $33.34, $33.33, $33.33</span>
+          <span class="marquee-item">Tip smart <span class="marquee-sep">✦</span> Calculate tip on pre-tax subtotal for fairness</span>
+          <span class="marquee-item marquee-mode">Random Split <span class="marquee-sep">✦</span> Playful weighted shares that always sum to total</span>
+          <span class="marquee-item">Reusable Groups <span class="marquee-sep">✦</span> Save Friends, Family, or Custom crews once</span>
+          <span class="marquee-item marquee-mode">Lucky Draw <span class="marquee-sep">✦</span> One random pick covers the check</span>
+          <span class="marquee-item">Print Ready <span class="marquee-sep">✦</span> Clean itemized receipt with thank-you note</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content" class="container main-content">
+    <!-- SPLIT PANEL -->
+    <section id="panel-split" class="tab-panel" role="tabpanel" aria-labelledby="tab-split">
+      <div class="split-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Bill Details</h2>
+            <span class="panel-meta">Max 2 decimal places</span>
+          </div>
+
+          <form id="calc-form" class="calc-form" novalidate>
+            <div class="field-grid-2">
+              <div class="field">
+                <label for="occasion-input">Occasion name</label>
+                <input id="occasion-input" class="input" type="text" maxlength="60" placeholder="e.g. Friday Pizza Night" />
+              </div>
+
+              <div class="field">
+                <label for="bill-input">Bill amount</label>
+                <div class="input-wrap">
+                  <span id="bill-prefix" class="input-prefix" aria-hidden="true">$</span>
+                  <input id="bill-input" class="input has-prefix amount-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" />
+                </div>
+              </div>
+            </div>
+
+            <div class="field-grid-2">
+              <div class="field">
+                <label for="date-input">Date</label>
+                <input id="date-input" class="input" type="date" />
+              </div>
+
+              <div class="field">
+                <label for="location-input">Location <span class="field-hint">(optional)</span></label>
+                <input id="location-input" class="input" type="text" maxlength="60" placeholder="e.g. Corner Bistro" />
+              </div>
+            </div>
+
+            <!-- TAX -->
+            <div class="form-section">
+              <div class="section-top-row">
+                <label for="tax-input" class="field-label">Tax</label>
+                <div class="segmented" role="group" aria-label="Tax input type">
+                  <button class="seg-btn" type="button" data-tax-type="percent" aria-pressed="true">Percent (%)</button>
+                  <button class="seg-btn" type="button" data-tax-type="amount" aria-pressed="false">Fixed Amount</button>
+                </div>
+              </div>
+              <div class="input-wrap">
+                <span id="tax-prefix" class="input-prefix" aria-hidden="true">%</span>
+                <input id="tax-input" class="input has-prefix amount-input" type="text" inputmode="decimal" autocomplete="off" value="0" placeholder="0" />
+              </div>
+              <div class="preset-row" role="group" aria-label="Quick tax presets">
+                <button class="preset-btn" type="button" data-tax-preset="0" aria-pressed="true">0%</button>
+                <button class="preset-btn" type="button" data-tax-preset="5" aria-pressed="false">5%</button>
+                <button class="preset-btn" type="button" data-tax-preset="8" aria-pressed="false">8%</button>
+                <button class="preset-btn" type="button" data-tax-preset="10" aria-pressed="false">10%</button>
+                <button class="preset-btn" type="button" data-tax-preset="12" aria-pressed="false">12%</button>
+                <button class="preset-btn" type="button" data-tax-preset="18" aria-pressed="false">18%</button>
+              </div>
+            </div>
+
+            <!-- TIP -->
+            <div class="form-section">
+              <div class="section-top-row">
+                <label for="tip-input" class="field-label">Tip</label>
+                <div class="segmented" role="group" aria-label="Tip input type">
+                  <button class="seg-btn" type="button" data-tip-type="percent" aria-pressed="true">Percent (%)</button>
+                  <button class="seg-btn" type="button" data-tip-type="amount" aria-pressed="false">Fixed Amount</button>
+                </div>
+              </div>
+              <div class="input-wrap">
+                <span id="tip-prefix" class="input-prefix" aria-hidden="true">%</span>
+                <input id="tip-input" class="input has-prefix amount-input" type="text" inputmode="decimal" autocomplete="off" value="0" placeholder="0" />
+              </div>
+              <div class="preset-row" role="group" aria-label="Quick tip presets">
+                <button class="preset-btn" type="button" data-tip-preset="0" aria-pressed="true">0%</button>
+                <button class="preset-btn" type="button" data-tip-preset="8" aria-pressed="false">8%</button>
+                <button class="preset-btn" type="button" data-tip-preset="10" aria-pressed="false">10%</button>
+                <button class="preset-btn" type="button" data-tip-preset="15" aria-pressed="false">15%</button>
+                <button class="preset-btn" type="button" data-tip-preset="18" aria-pressed="false">18%</button>
+                <button class="preset-btn" type="button" data-tip-preset="20" aria-pressed="false">20%</button>
+              </div>
+            </div>
+
+            <!-- PARTICIPANTS -->
+            <div class="form-section">
+              <div class="section-top-row">
+                <label for="people-input" class="field-label">Number of participants</label>
+                <div class="preset-row" role="group" aria-label="Quick participant counts">
+                  <button class="preset-btn" type="button" data-people-preset="2" aria-pressed="false">2</button>
+                  <button class="preset-btn" type="button" data-people-preset="4" aria-pressed="true">4</button>
+                  <button class="preset-btn" type="button" data-people-preset="6" aria-pressed="false">6</button>
+                  <button class="preset-btn" type="button" data-people-preset="8" aria-pressed="false">8</button>
+                </div>
+              </div>
+
+              <div class="people-controls">
+                <div class="stepper">
+                  <button id="people-dec" class="step-btn" type="button" aria-label="Decrease participants">−</button>
+                  <input id="people-input" class="input people-input" type="text" inputmode="numeric" autocomplete="off" value="4" aria-label="Participant count" />
+                  <button id="people-inc" class="step-btn" type="button" aria-label="Increase participants">+</button>
+                </div>
+              </div>
+
+              <div class="group-loader">
+                <label for="quick-group-select" class="sr-only">Load a saved group</label>
+                <select id="quick-group-select" class="select"></select>
+                <button id="load-group-btn" class="btn btn-subtle" type="button">Load Group</button>
+              </div>
+
+              <div id="names-container" class="names-grid" aria-label="Participant names"></div>
+            </div>
+
+            <!-- SPLIT MODE -->
+            <div class="form-section">
+              <span class="field-label" id="split-mode-label">Split mode</span>
+              <div class="mode-grid" role="group" aria-labelledby="split-mode-label">
+                <button class="mode-btn" type="button" data-mode="equal" aria-pressed="true">
+                  <span class="mode-title">Equal Split</span>
+                  <span class="mode-desc">Even shares, exact cents</span>
+                </button>
+                <button class="mode-btn" type="button" data-mode="random" aria-pressed="false">
+                  <span class="mode-title">Random Split</span>
+                  <span class="mode-desc">Playful random amounts</span>
+                </button>
+                <button class="mode-btn" type="button" data-mode="lucky" aria-pressed="false">
+                  <span class="mode-title">Lucky Draw</span>
+                  <span class="mode-desc">One random payer</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="calc-notice" class="notice-bar" role="status" aria-live="polite" hidden></div>
+
+            <div class="form-actions">
+              <button id="calc-btn" class="btn btn-primary" type="submit">Calculate Split</button>
+              <button id="reset-btn" class="btn btn-secondary" type="button">Reset</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- RESULTS PANEL -->
+        <aside class="panel results-panel" aria-labelledby="results-title">
+          <div class="panel-header">
+            <h2 id="results-title" class="panel-title">Split Summary</h2>
+            <span class="panel-meta">Saved locally</span>
+          </div>
+
+          <div id="result-empty" class="empty-state">
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="3" />
+                <path d="M8 7h8M8 12h4M8 16h8" />
+              </svg>
+            </div>
+            <h3 class="empty-title">Ready to calculate</h3>
+            <p class="empty-text">Enter a positive bill amount and participant count, then click Calculate Split to see what each person pays.</p>
+          </div>
+
+          <div id="result-view" class="result-view" aria-live="polite" hidden>
+            <div class="result-hero">
+              <p id="result-meta" class="result-meta-line"></p>
+              <div class="result-total-row">
+                <span class="result-total-label">Total Bill</span>
+                <span id="result-total" class="result-total-value"></span>
+              </div>
+              <p id="lucky-banner" class="lucky-callout" hidden></p>
+            </div>
+
+            <div class="summary-list">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="sum-bill"></strong>
+              </div>
+              <div class="summary-row">
+                <span id="sum-tax-label">Tax</span>
+                <strong id="sum-tax"></strong>
+              </div>
+              <div class="summary-row">
+                <span id="sum-tip-label">Tip</span>
+                <strong id="sum-tip"></strong>
+              </div>
+            </div>
+
+            <table class="shares-table" aria-label="Amount per participant">
+              <thead>
+                <tr>
+                  <th scope="col">Participant</th>
+                  <th scope="col">Share</th>
+                </tr>
+              </thead>
+              <tbody id="shares-tbody"></tbody>
+            </table>
+
+            <div class="reconcile-line">
+              <span id="reconcile-text"></span>
+              <span>Exact sum</span>
+            </div>
+
+            <div class="result-actions">
+              <button id="reroll-btn" class="btn btn-secondary" type="button" hidden>Re-roll Random</button>
+              <button id="copy-summary-btn" class="btn btn-secondary" type="button">Copy Summary</button>
+              <button id="result-print-btn" class="btn btn-primary" type="button">Print Receipt</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- GROUPS PANEL -->
+    <section id="panel-groups" class="tab-panel" role="tabpanel" aria-labelledby="tab-groups" hidden>
+      <div class="two-col-section">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Create Group</h2>
+            <span class="panel-meta">Avoid retyping names</span>
+          </div>
+
+          <form id="group-form" class="calc-form" novalidate>
+            <div class="field">
+              <label for="group-name-input">Group name</label>
+              <input id="group-name-input" class="input" type="text" maxlength="50" placeholder="e.g. Office Lunch Crew" />
+            </div>
+
+            <div class="field">
+              <label for="group-category-input">Category</label>
+              <select id="group-category-input" class="select">
+                <option value="friends">Friends</option>
+                <option value="family">Family</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="group-members-input">Participants <span class="field-hint">(comma-separated)</span></label>
+              <input id="group-members-input" class="input" type="text" placeholder="e.g. Alex, Jordan, Sam, Taylor" />
+            </div>
+
+            <div id="group-notice" class="notice-bar" role="status" aria-live="polite" hidden></div>
+
+            <button class="btn btn-primary" type="submit">Save Group</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Saved Groups</h2>
+            <span class="panel-meta">Stored in browser</span>
+          </div>
+
+          <div class="filter-bar">
+            <div class="segmented" role="group" aria-label="Filter groups by category">
+              <button class="seg-btn" type="button" data-group-filter="all" aria-pressed="true">All</button>
+              <button class="seg-btn" type="button" data-group-filter="friends" aria-pressed="false">Friends</button>
+              <button class="seg-btn" type="button" data-group-filter="family" aria-pressed="false">Family</button>
+              <button class="seg-btn" type="button" data-group-filter="custom" aria-pressed="false">Custom</button>
+            </div>
+          </div>
+
+          <div id="groups-list" class="item-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY PANEL -->
+    <section id="panel-history" class="tab-panel" role="tabpanel" aria-labelledby="tab-history" hidden>
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Split History</h2>
+          <button id="history-clear-btn" class="btn btn-danger-text" type="button" hidden>Clear History</button>
+        </div>
+        <div id="history-list" class="item-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dedicated Print Receipt Container -->
+  <section id="print-receipt" class="print-receipt" aria-hidden="true"></section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>SplitMate · Works completely offline with local browser storage.</p>
+      <div class="footer-links" aria-label="Download source files">
+        <a class="footer-link" href="ZC-DFA10B29822C_index.html" download="ZC-DFA10B29822C_index.html">HTML</a>
+        <a class="footer-link" href="ZC-DFA10B29822C_style.css" download="ZC-DFA10B29822C_style.css">CSS</a>
+        <a class="footer-link" href="ZC-DFA10B29822C_script.js" download="ZC-DFA10B29822C_script.js">JS</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
